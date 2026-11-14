@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:latest
+    command:
+      [
+        'postgres',
+        '-c',
+        'wal_level=logical',
+        '-c',
+        'max_replication_slots=10',
+        '-c',
+        'max_wal_senders=10',
+      ]
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: drizzle_pulse_imports
+    ports:
+      - '127.0.0.1:54329:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U demo -d drizzle_pulse_imports']
+      interval: 2s
+      timeout: 5s
+      retries: 20
+volumes:
+  postgres-data:

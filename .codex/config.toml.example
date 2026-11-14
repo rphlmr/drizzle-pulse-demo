@@ -1,0 +1,4 @@
+[mcp_servers.drizzle]
+command = "pnpm"
+args = ["exec", "drizzle-kit", "mcp"]
+cwd = "/absolute/path/to/drizzle-pulse-imports"

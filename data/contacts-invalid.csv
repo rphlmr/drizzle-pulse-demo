@@ -1,0 +1,3 @@
+name,email
+Valid Contact,valid@example.com
+Invalid Contact,this-is-not-an-email

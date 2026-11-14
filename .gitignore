@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+.DS_Store
+# Local MCP working directory; use config.toml.example in another checkout.
+.codex/config.toml
